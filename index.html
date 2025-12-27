@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="gamal">
+    <meta name="description" content="this is plateform to Education the progarming ">
+    <meta name="keywords" content="Mr Islam , gamal , zaid , programing , website , quiz , english">
+    <meta property="og:title" content="Mr Islam">
+    <meta property="og:description" content="this is app">
+    <meta property="og:image" content="https://img.freepik.com/free-photo/ui-ux-representations-with-laptop_23-2150201871.jpg?semt=ais_hybrid&w=740&q=80">
+    <meta property="og:url" content="https://www.gamal-zaid.com">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="/manifest.json">
+     <!-- لون الثيم للمتصفح --> 
+     <meta name="theme-color" content="#033b4a">
+    <link rel="icon"  href="https://img.freepik.com/free-photo/ui-ux-representations-with-laptop_23-2150201871.jpg?semt=ais_hybrid&w=740&q=80">
+  <title>URL Saver</title>
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      background:url(https://img.freepik.com/free-photo/ui-ux-representations-with-laptop_23-2150201871.jpg?semt=ais_hybrid&w=740&q=80) center center / cover no-repeat;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .main-headings {
+      text-align: center;
+      font-size: 50px;
+      color: #033b4a;
+      text-shadow: 2px 4px 5px rgba(0, 0, 0, 0.3);
+      padding-top: 10px;
+      position: relative;
+      z-index: 100000;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      position: relative;
+      z-index: 100000;
+      opacity: 0;
+      transition: .5s;
+    }
+
+    .container * {
+      margin-bottom: 20px;
+    }
+
+    .container input {
+      all: unset;
+      border: 2px solid #000;
+      border-radius: 5px;
+      padding: 10px;
+      width: 250px;
+      margin-bottom: 20px;
+    }
+
+    .container input:focus {
+      transform: scale(1.05);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .container button {
+      all: unset;
+      background: transparent;
+      padding: 10px 20px;
+      border: 2px solid green;
+      color: green;
+      cursor: pointer;
+      border-radius: 100vmax;
+      transition: .5s;
+    }
+
+    .container button:hover {
+      background: green;
+      color: #fff;
+    }
+
+    #output {
+      border: 2px dashed greenyellow;
+      padding: 20px;
+      border-radius: 10px;
+      color: #fff;
+      max-height: 300px;
+      overflow-y: auto;
+      width: 80%;
+    }
+
+    #output a {
+      text-decoration: none;
+      color: green;
+    }
+
+    #output:has(a:hover) a:not(:hover){
+      filter: blur(6px);
+    }
+
+    .dotted-loader {
+  width: 100px;
+  height: 100px;
+  border-width: 4px;
+  border-color: #0075ff;
+  border-style: solid solid dotted dotted;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-top: -50px;
+  margin-left: -50px;
+  animation: rotate-right 2s linear infinite;
+}
+.dotted-loader::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  border-width: 4px;
+  border-color: #009688;
+  border-style: solid dotted;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: rotate-left 1s linear infinite;
+}
+
+@keyframes rotate-right {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes rotate-left {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(-1turn);
+  }
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: gold;
+}
+details {
+  margin-bottom: 10px;
+}
+
+
+hr {
+  border: none;
+  border-top: 2px dashed gold;
+  margin: 10px 0;
+}
+
+
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #222;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #033b4a;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: darkgreen;
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background: greenyellow;
+    }
+    ::selection {
+      background: #033b4a;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+
+  <div id="startApp">
+    <div class="dotted-loader"></div>
+  </div>
+
+  <h1 class="main-headings">URL Saver</h1>
+
+  <div class="container">
+    <input type="text" placeholder="Write your Name here" id="inputText">
+    <input type="url" placeholder="Write your Url here" id="input">
+    <div class="buttons">
+      <button onclick="save()">Enter</button>
+      <button onclick="clearAll()">Delete All</button>
+    </div>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function save() {
+      let input = document.getElementById("input");
+      let inputText = document.getElementById("inputText").value;
+      const inp = input.value;
+      let output = document.getElementById("output");
+
+      if(inp == "" || inputText == "") {
+        alert("please write both name and url !");
+        return;
+      }
+
+      // اقرأ المصفوفة القديمة أو أنشئ واحدة جديدة
+      let urls = JSON.parse(localStorage.getItem("urls")) || [];
+
+      // ضيف كائن فيه الاسم والرابط
+      urls.push({ name: inputText, url: inp });
+
+      // خزّن المصفوفة كلها
+      localStorage.setItem("urls", JSON.stringify(urls));
+
+      // اعرض الرابط مباشرة
+      renderOne({ name: inputText, url: inp });
+    }
+
+    function renderOne(item) {
+      let output = document.getElementById("output");
+      let extraText = "";
+      if (item.url.startsWith("https://www.youtube.com")) {
+        extraText = " 🎬 (YouTube)";
+      } else if (item.url.startsWith("https://www.facebook.com")) {
+        extraText = " 📘 (Facebook)";
+      } else if (item.url.startsWith("https://www.google.com")) {
+        extraText = " 🔍 (Google)";
+      }
+      output.innerHTML += `
+        <details>
+          <summary>${item.name}</summary>  <q><a href="${item.url}" target="_blank">${item.url}${extraText}</a></q> <br>
+        </details>
+        <hr>
+      `;
+    }
+
+    window.onload = function() {
+      let saved = JSON.parse(localStorage.getItem("urls")) || [];
+      let output = document.getElementById("output");
+      output.innerHTML = "";
+      saved.forEach(item => renderOne(item));
+    }
+
+    function clearAll() {
+      localStorage.removeItem("urls");
+      window.location.reload();
+    }
+
+    setTimeout(function() {
+      let startApp = document.getElementById("startApp");
+      let container = document.querySelector(".container");
+
+      startApp.style.opacity = "0";
+      container.style.opacity = "1";
+    }, 2000);
+
+
+    //pwa
+
+    // Register the service worker 
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js") .catch(err => console.error("SW registration failed:", err)); }); }
+
+  </script>
+</body>
+</html>

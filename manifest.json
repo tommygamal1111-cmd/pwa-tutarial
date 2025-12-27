@@ -1,0 +1,10 @@
+{
+  "name": "URL Saver",
+  "short_name": "Saver",
+  "description": "Save and organize your links as a PWA.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#033b4a"
+}
